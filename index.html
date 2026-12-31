@@ -204,6 +204,7 @@
       border-top: 1px solid rgba(201,162,94,.5);
       padding: 10px 16px;
       box-shadow: 0 -8px 24px rgba(46,17,20,.1);
+      z-index: 20;
     }
     .cart-inner {
       max-width: 490px; margin: 0 auto;
@@ -223,10 +224,153 @@
     }
     .wa-send:disabled { opacity: .45; cursor: not-allowed; }
 
+    /* Modal de finalização */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 6, 8, .58);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 40;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 490px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--papel);
+      border-radius: 20px;
+      border: 1px solid rgba(201,162,94,.65);
+      padding: 18px 16px 20px;
+      box-shadow: 0 24px 48px rgba(0,0,0,.28);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-head h3 { margin: 0; font-size: 19px; color: var(--vinho); }
+    .close-btn {
+      border: 1px solid rgba(77,13,19,.25);
+      background: var(--creme);
+      color: var(--vinho);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--vinho);
+      margin: 12px 0 6px;
+    }
+    .seg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .choice-btn {
+      padding: 10px 8px;
+      border-radius: 11px;
+      border: 1px solid rgba(201,162,94,.65);
+      background: #fff;
+      color: var(--texto);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .choice-btn.active {
+      background: linear-gradient(155deg, var(--vinho), var(--vinho-2));
+      color: var(--creme);
+      border-color: var(--vinho);
+    }
+    .delivery-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--creme);
+      border: 1px solid rgba(201,162,94,.45);
+    }
+    .delivery-box.open { display: block; }
+    .delivery-box .campo + .campo { margin-top: 10px; }
+    .delivery-box label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .delivery-box input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(201,162,94,.65);
+      background: #fff;
+      font-size: 14px;
+      color: var(--texto);
+    }
+    .resumo {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid rgba(201,162,94,.35);
+      font-size: 13px;
+    }
+    .resumo-linha {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+    .resumo-total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(201,162,94,.35);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--vinho);
+    }
+    .erro-msg {
+      display: none;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: #a61b29;
+      font-weight: 600;
+    }
+    .erro-msg.show { display: block; }
+    .modal-confirm {
+      width: 100%;
+      margin-top: 14px;
+      border: 0;
+      background: var(--wa);
+      color: #fff;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     @media print {
       @page { size: 55mm 85mm; margin: 2mm; }
       body { background: #fff; padding-bottom: 0; font-size: 6.5pt; }
-      .toolbar, .thumb, .qty, .cliente, .contact-row, .cart-bar { display: none; }
+      .toolbar, .thumb, .qty, .cliente, .contact-row, .cart-bar, .modal-backdrop { display: none; }
       .wrap { max-width: 100%; padding: 0; }
       header { padding: 5px; border-radius: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       header h1 { font-size: 10pt; }
@@ -260,7 +404,7 @@
       </div>
       <div class="campo">
         <label for="obsPedido">Observações do pedido (opcional)</label>
-        <textarea id="obsPedido" maxlength="300" placeholder="Ex.: sem pimenta, talheres descartáveis, ponto de entrega..."></textarea>
+        <textarea id="obsPedido" maxlength="300" placeholder="Ex.: sem pimenta, talheres descartáveis..."></textarea>
       </div>
     </div>
 
@@ -293,7 +437,58 @@
         <strong id="totalTexto">Total: $0.00</strong>
         <span id="qtdTexto">0 itens selecionados</span>
       </div>
-      <button id="btnEnviar" class="wa-send" type="button" disabled onclick="enviarWhatsApp()">Pedir no WhatsApp</button>
+      <button id="btnAbrirModal" class="wa-send" type="button" disabled onclick="abrirModal()">Revisar e pedir</button>
+    </div>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop sans" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitulo">Finalizar pedido</h3>
+        <button class="close-btn" type="button" aria-label="Fechar" onclick="fecharModal()">×</button>
+      </div>
+
+      <span class="step-label">Como você quer receber?</span>
+      <div class="seg-grid">
+        <button id="btnRetirada" class="choice-btn active" type="button" onclick="setEntrega('Retirar no local')">Retirar no local</button>
+        <button id="btnDelivery" class="choice-btn" type="button" onclick="setEntrega('Delivery')">Delivery</button>
+      </div>
+
+      <div id="deliveryBox" class="delivery-box">
+        <div class="campo">
+          <label for="enderecoEntrega">Endereço de entrega</label>
+          <input id="enderecoEntrega" type="text" placeholder="Rua, número, apto, ZIP" oninput="atualizarResumoModal()" />
+        </div>
+        <div class="campo">
+          <label for="taxaEntrega">Taxa de entrega (opcional, em USD)</label>
+          <input id="taxaEntrega" type="number" min="0" step="0.50" placeholder="Ex.: 5.00" oninput="atualizarResumoModal()" />
+        </div>
+      </div>
+
+      <span class="step-label">Forma de pagamento</span>
+      <div class="pay-grid">
+        <button class="choice-btn active" type="button" data-pay="Zelle" onclick="setPagamento(this)">Zelle</button>
+        <button class="choice-btn" type="button" data-pay="Cartão" onclick="setPagamento(this)">Cartão</button>
+        <button class="choice-btn" type="button" data-pay="Dinheiro" onclick="setPagamento(this)">Dinheiro</button>
+      </div>
+
+      <div class="resumo">
+        <div class="resumo-linha">
+          <span>Subtotal dos pratos</span>
+          <span id="resSubtotal">$0.00</span>
+        </div>
+        <div class="resumo-linha" id="linhaTaxa" style="display:none;">
+          <span>Taxa de entrega</span>
+          <span id="resTaxa">$0.00</span>
+        </div>
+        <div class="resumo-total">
+          <span>Total estimado</span>
+          <span id="resTotal">$0.00</span>
+        </div>
+      </div>
+
+      <div id="erroModal" class="erro-msg">Informe o endereço de entrega para continuar.</div>
+      <button class="modal-confirm" type="button" onclick="enviarWhatsApp()">Enviar no WhatsApp</button>
     </div>
   </div>
 
@@ -325,6 +520,8 @@
     ];
 
     const carrinho = new Map();
+    let modoEntrega = "Retirar no local";
+    let formaPagamento = "Zelle";
     const menu = document.getElementById("menu");
 
     secoes.forEach(sec => {
@@ -379,38 +576,114 @@
       });
     });
 
+    function getSubtotal() {
+      let total = 0;
+      carrinho.forEach(({ preco, qtd }) => { total += preco * qtd; });
+      return total;
+    }
+
+    function getTaxaEntrega() {
+      if (modoEntrega !== "Delivery") return 0;
+      const val = parseFloat(document.getElementById("taxaEntrega").value);
+      return Number.isFinite(val) && val > 0 ? val : 0;
+    }
+
     function atualizarBarra() {
       let total = 0, itens = 0;
       carrinho.forEach(({ preco, qtd }) => { total += preco * qtd; itens += qtd; });
       document.getElementById("totalTexto").textContent = `Total: $${total.toFixed(2)}`;
       document.getElementById("qtdTexto").textContent = `${itens} ${itens === 1 ? "item selecionado" : "itens selecionados"}`;
-      document.getElementById("btnEnviar").disabled = itens === 0;
+      document.getElementById("btnAbrirModal").disabled = itens === 0;
+    }
+
+    function abrirModal() {
+      if (carrinho.size === 0) return;
+      document.getElementById("erroModal").classList.remove("show");
+      atualizarResumoModal();
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function fecharModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function setEntrega(modo) {
+      modoEntrega = modo;
+      document.getElementById("btnRetirada").classList.toggle("active", modo === "Retirar no local");
+      document.getElementById("btnDelivery").classList.toggle("active", modo === "Delivery");
+      document.getElementById("deliveryBox").classList.toggle("open", modo === "Delivery");
+      document.getElementById("erroModal").classList.remove("show");
+      atualizarResumoModal();
+    }
+
+    function setPagamento(btn) {
+      formaPagamento = btn.dataset.pay;
+      document.querySelectorAll("[data-pay]").forEach(el => el.classList.toggle("active", el === btn));
+    }
+
+    function atualizarResumoModal() {
+      const sub = getSubtotal();
+      const taxa = getTaxaEntrega();
+      const linhaTaxa = document.getElementById("linhaTaxa");
+      document.getElementById("resSubtotal").textContent = `$${sub.toFixed(2)}`;
+      if (modoEntrega === "Delivery" && taxa > 0) {
+        linhaTaxa.style.display = "flex";
+        document.getElementById("resTaxa").textContent = `$${taxa.toFixed(2)}`;
+      } else {
+        linhaTaxa.style.display = "none";
+      }
+      document.getElementById("resTotal").textContent = `$${(sub + taxa).toFixed(2)}`;
     }
 
     function limparCarrinho() {
       carrinho.clear();
       document.querySelectorAll(".qty span").forEach(el => { el.textContent = "0"; });
       document.getElementById("obsPedido").value = "";
+      document.getElementById("enderecoEntrega").value = "";
+      document.getElementById("taxaEntrega").value = "";
+      fecharModal();
       atualizarBarra();
     }
 
     function enviarWhatsApp() {
       if (carrinho.size === 0) return;
+      const endereco = document.getElementById("enderecoEntrega").value.trim();
+      const erro = document.getElementById("erroModal");
+      if (modoEntrega === "Delivery" && !endereco) {
+        erro.classList.add("show");
+        document.getElementById("enderecoEntrega").focus();
+        return;
+      }
+      erro.classList.remove("show");
+
       const nomeCliente = document.getElementById("nomeCliente").value.trim();
       const obsPedido = document.getElementById("obsPedido").value.trim();
-      let total = 0;
+      const sub = getSubtotal();
+      const taxa = getTaxaEntrega();
       const linhas = [];
+
       carrinho.forEach(({ nome, preco, qtd }) => {
-        const sub = preco * qtd;
-        total += sub;
-        linhas.push(`• ${qtd}x ${nome} — $${sub.toFixed(2)}`);
+        linhas.push(`• ${qtd}x ${nome} — $${(preco * qtd).toFixed(2)}`);
       });
+
       const cabecalho = nomeCliente ? `Olá! Sou ${nomeCliente} e gostaria de pedir:` : "Olá! Gostaria de fazer o pedido:";
-      const partes = [cabecalho, linhas.join("\n")];
+      const partes = [cabecalho, linhas.join("\n"), `Recebimento: ${modoEntrega}`];
+
+      if (modoEntrega === "Delivery") {
+        partes.push(`Endereço: ${endereco}`);
+        if (taxa > 0) partes.push(`Taxa de entrega: $${taxa.toFixed(2)}`);
+      }
+
+      partes.push(`Pagamento: ${formaPagamento}`);
       if (obsPedido) partes.push(`Observações: ${obsPedido}`);
-      partes.push(`Total: $${total.toFixed(2)}\n(Sabores by Ana Cely — By Isaque)`);
+      partes.push(`Total: $${(sub + taxa).toFixed(2)}\n(Sabores by Ana Cely — By Isaque)`);
+
       window.open(`https://wa.me/${FONE}?text=${encodeURIComponent(partes.join("\n"))}`, "_blank", "noopener");
     }
+
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") fecharModal();
+    });
   </script>
 </body>
 </html>
