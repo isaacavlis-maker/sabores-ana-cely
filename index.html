@@ -5,13 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sabores by Ana Cely — Cardápio</title>
   <style>
-    :root {
-      --vinho: #5a1216;
-      --creme: #fbf4e6;
-      --ouro: #d6b984;
-      --texto: #3a1414;
-      --wa: #1e7e46;
-    }
+    :root { --vinho: #5a1216; --creme: #fbf4e6; --ouro: #d6b984; --texto: #3a1414; --wa: #1e7e46; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Arial, sans-serif; background: var(--creme); color: var(--texto); }
     .wrap { max-width: 480px; margin: 0 auto; padding: 16px; }
@@ -19,7 +13,7 @@
     .top-bar { display: flex; justify-content: flex-end; margin-top: 10px; }
     .print-btn { border: 1px solid var(--ouro); background: #fff; color: var(--vinho); padding: 8px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
     h2 { font-size: 16px; margin: 18px 0 8px; border-bottom: 1px solid var(--ouro); padding-bottom: 4px; }
-    .item { display: flex; align-items: center; gap: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; text-decoration: none; color: inherit; box-shadow: 0 2px 6px rgba(0, 0, 0, .06); }
+    .item { display: flex; align-items: center; gap: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; text-decoration: none; color: inherit; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
     .thumb { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #f1e6d2; }
     .info { flex: 1; }
     .price { font-weight: bold; color: var(--vinho); white-space: nowrap; }
@@ -50,65 +44,7 @@
       <button class="print-btn" type="button" onclick="window.print()">Imprimir (tamanho bolso)</button>
     </div>
 
-    <h2>Empadões</h2>
-    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Empad%C3%A3o%20de%20Frango%20(%2420.00)">
-      <img class="thumb" src="./Projeto%20Ana%20Cely/empadao.jpg" alt="Empadão de Frango" />
-      <span class="info">Empadão de Frango</span>
-      <span class="price">$20.00</span>
-    </a>
-    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Empad%C3%A3o%20de%20Frango%20com%20Catupiry%20e%20Palmito%20(%2425.00)">
-      <img class="thumb" src="./Projeto%20Ana%20Cely/empadao.jpg" alt="Empadão de Frango com Catupiry e Palmito" />
-      <span class="info">Empadão de Frango com Catupiry e Palmito</span>
-      <span class="price">$25.00</span>
-    </a>
-    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Empad%C3%A3o%20de%20Camar%C3%A3o%20com%20Catupiry%20(%2430.00)">
-      <img class="thumb" src="./Projeto%20Ana%20Cely/empadao.jpg" alt="Empadão de Camarão com Catupiry" />
-      <span class="info">Empadão de Camarão com Catupiry</span>
-      <span class="price">$30.00</span>
-    </a>
-
-    <h2>Escondidinho</h2>
-    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Escondidinho%20de%20Carne%20Seca%20(%2430.00)">
-      <img class="thumb" src="./Projeto%20Ana%20Cely/escondidinho.jpeg" alt="Escondidinho de Carne Seca" />
-      <span class="info">Escondidinho de Carne Seca</span>
-      <span class="price">$30.00</span>
-    </a>
-
-    <h2>Lasanhas</h2>
-    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Lasanha%20de%20Carne%20(%2425.00)">
-      <img class="thumb" src="./Projeto%20Ana%20Cely/Lasanha.jpeg" alt="Lasanha de Carne" />
-      <span class="info">Lasanha de Carne</span>
-      <span class="price">$25.00</span>
-    </a>
-    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Lasanha%20de%20Frango%20(%2425.00)">
-      <img class="thumb" src="./Projeto%20Ana%20Cely/Lasanha.jpeg" alt="Lasanha de Frango" />
-      <span class="info">Lasanha de Frango</span>
-      <span class="price">$25.00</span>
-    </a>
-    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Lasanha%20de%20Abobrinha%20(%2425.00)">
-      <img class="thumb" src="./Projeto%20Ana%20Cely/Lasanha.jpeg" alt="Lasanha de Abobrinha" />
-      <span class="info">Lasanha de Abobrinha</span>
-      <span class="price">$25.00</span>
-    </a>
-
-    <h2>Sobremesas</h2>
-    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Pudim%20(%2425.00)">
-      <img class="thumb" src="./Projeto%20Ana%20Cely/Pudim.jpeg" alt="Pudim" />
-      <span class="info">Pudim</span>
-      <span class="price">$25.00</span>
-    </a>
-    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Bolo%20de%20Milho%20(%2415.00)">
-      <img class="thumb" src="./Projeto%20Ana%20Cely/Bolo%20de%20milho.jpeg" alt="Bolo de Milho" />
-      <span class="info">Bolo de Milho</span>
-      <span class="price">$15.00</span>
-    </a>
-
-    <h2>Especial</h2>
-    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Lombo%20de%20Porco%20Assado%20ao%20Molho%20Madeira%20e%20Farofa%20(%2440.00)">
-      <img class="thumb" src="./Projeto%20Ana%20Cely/Lombo%20com%20molho%20madeira.jpeg" alt="Lombo de Porco Assado ao Molho Madeira e Farofa" />
-      <span class="info">Lombo de Porco Assado ao Molho Madeira e Farofa</span>
-      <span class="price">$40.00</span>
-    </a>
+    <div id="menu"></div>
 
     <div class="actions">
       <a class="btn" href="https://instagram.com/ana.cely.121" target="_blank" rel="noopener">Instagram</a>
@@ -121,5 +57,63 @@
       By Isaque
     </footer>
   </div>
+
+  <script>
+    const PASTA = "Projeto Ana Cely";
+    const FALLBACK = `${PASTA}/empadao.jpg`;
+    const secoes = [
+      { titulo: "Empadões", itens: [
+        ["Empadão de Frango", "$20.00", "empadao.jpg"],
+        ["Empadão de Frango com Catupiry e Palmito", "$25.00", "empadao.jpg"],
+        ["Empadão de Camarão com Catupiry", "$30.00", "empadao.jpg"]
+      ]},
+      { titulo: "Escondidinho", itens: [
+        ["Escondidinho de Carne Seca", "$30.00", "escondidinho.jpeg"]
+      ]},
+      { titulo: "Lasanhas", itens: [
+        ["Lasanha de Carne", "$25.00", "Lasanha.jpeg"],
+        ["Lasanha de Frango", "$25.00", "Lasanha.jpeg"],
+        ["Lasanha de Abobrinha", "$25.00", "Lasanha.jpeg"]
+      ]},
+      { titulo: "Sobremesas", itens: [
+        ["Pudim", "$25.00", "Pudim.jpeg"],
+        ["Bolo de Milho", "$15.00", "Bolo de milho.jpeg"]
+      ]},
+      { titulo: "Especial", itens: [
+        ["Lombo de Porco Assado ao Molho Madeira e Farofa", "$40.00", "Lombo com molho madeira.jpeg"]
+      ]}
+    ];
+
+    const menu = document.getElementById("menu");
+    secoes.forEach(sec => {
+      const h2 = document.createElement("h2");
+      h2.textContent = sec.titulo;
+      menu.appendChild(h2);
+
+      sec.itens.forEach(([nome, preco, arq]) => {
+        const a = document.createElement("a");
+        a.className = "item";
+        const msg = encodeURIComponent(`Olá! Gostaria de pedir: ${nome} (${preco})`);
+        a.href = `https://wa.me/14076924187?text=${msg}`;
+
+        const img = document.createElement("img");
+        img.className = "thumb";
+        img.alt = nome;
+        img.src = encodeURI(`${PASTA}/${arq}`);
+        img.onerror = () => { img.onerror = null; img.src = encodeURI(FALLBACK); };
+
+        const info = document.createElement("span");
+        info.className = "info";
+        info.textContent = nome;
+
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = preco;
+
+        a.append(img, info, price);
+        menu.appendChild(a);
+      });
+    });
+  </script>
 </body>
 </html>
