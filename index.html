@@ -676,7 +676,7 @@
 
       partes.push(`Pagamento: ${formaPagamento}`);
       if (obsPedido) partes.push(`Observações: ${obsPedido}`);
-      partes.push(`Total: $${(sub + taxa).toFixed(2)}\n(Sabores by Ana Cely — By Isaque)`);
+      partes.push(`Total: $${(sub + taxa).toFixed(2)}\n(Sabores by Ana Cely)`);
 
       window.open(`https://wa.me/${FONE}?text=${encodeURIComponent(partes.join("\n"))}`, "_blank", "noopener");
     }
