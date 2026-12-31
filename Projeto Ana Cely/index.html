@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabores by Ana Cely — Cardápio</title>
+  <style>
+    :root {
+      --vinho: #5a1216;
+      --creme: #fbf4e6;
+      --ouro: #d6b984;
+      --texto: #3a1414;
+      --wa: #1e7e46;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--creme);
+      color: var(--texto);
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    header {
+      text-align: center;
+      background: var(--vinho);
+      color: #fff;
+      padding: 18px;
+      border-radius: 14px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+    .print-btn {
+      border: 1px solid var(--ouro);
+      background: #fff;
+      color: var(--vinho);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 18px 0 8px;
+      border-bottom: 1px solid var(--ouro);
+      padding-bottom: 4px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
+    }
+    .thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #f1e6d2;
+    }
+    .info { flex: 1; }
+    .price {
+      font-weight: bold;
+      color: var(--vinho);
+      white-space: nowrap;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      text-align: center;
+      padding: 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      color: #fff;
+      background: var(--vinho);
+    }
+    .btn.wa {
+      background: var(--wa);
+      grid-column: 1 / -1;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      margin-top: 18px;
+      opacity: .85;
+    }
+
+    /* Impressão em tamanho de bolso (aprox. 5,5 cm x 8,5 cm / cartão) */
+    @media print {
+      @page {
+        size: 55mm 85mm;
+        margin: 2mm;
+      }
+      body {
+        background: #fff;
+        font-size: 6.5pt;
+      }
+      .top-bar, .actions, .thumb {
+        display: none;
+      }
+      .wrap {
+        max-width: 100%;
+        padding: 0;
+      }
+      header {
+        padding: 4px;
+        border-radius: 4px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      h2 {
+        font-size: 7pt;
+        margin: 4px 0 2px;
+        padding-bottom: 1px;
+      }
+      .item {
+        box-shadow: none;
+        padding: 1.5px 0;
+        margin-bottom: 0;
+        border-radius: 0;
+      }
+      footer {
+        font-size: 5.5pt;
+        margin-top: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <strong>Sabores by Ana Cely</strong>
+      <div>Comida caseira feita com amor!</div>
+    </header>
+
+    <div class="top-bar">
+      <button class="print-btn" type="button" onclick="window.print()">Imprimir (tamanho bolso)</button>
+    </div>
+
+    <h2>Empadões</h2>
+    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Empad%C3%A3o%20de%20Frango%20(%2420.00)">
+      <img class="thumb" src="assets/empadao.jpg" alt="Empadão de Frango" />
+      <span class="info">Empadão de Frango</span>
+      <span class="price">$20.00</span>
+    </a>
+    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Empad%C3%A3o%20de%20Frango%20com%20Catupiry%20e%20Palmito%20(%2425.00)">
+      <img class="thumb" src="assets/empadao.jpg" alt="Empadão de Frango com Catupiry e Palmito" />
+      <span class="info">Empadão de Frango com Catupiry e Palmito</span>
+      <span class="price">$25.00</span>
+    </a>
+    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Empad%C3%A3o%20de%20Camar%C3%A3o%20com%20Catupiry%20(%2430.00)">
+      <img class="thumb" src="assets/empadao.jpg" alt="Empadão de Camarão com Catupiry" />
+      <span class="info">Empadão de Camarão com Catupiry</span>
+      <span class="price">$30.00</span>
+    </a>
+
+    <h2>Escondidinho</h2>
+    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Escondidinho%20de%20Carne%20Seca%20(%2430.00)">
+      <img class="thumb" src="assets/escondidinho.jpg" alt="Escondidinho de Carne Seca" />
+      <span class="info">Escondidinho de Carne Seca</span>
+      <span class="price">$30.00</span>
+    </a>
+
+    <h2>Lasanhas</h2>
+    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Lasanha%20de%20Carne%20(%2425.00)">
+      <img class="thumb" src="assets/lasanha.jpg" alt="Lasanha de Carne" />
+      <span class="info">Lasanha de Carne</span>
+      <span class="price">$25.00</span>
+    </a>
+    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Lasanha%20de%20Frango%20(%2425.00)">
+      <img class="thumb" src="assets/lasanha.jpg" alt="Lasanha de Frango" />
+      <span class="info">Lasanha de Frango</span>
+      <span class="price">$25.00</span>
+    </a>
+    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Lasanha%20de%20Abobrinha%20(%2425.00)">
+      <img class="thumb" src="assets/lasanha.jpg" alt="Lasanha de Abobrinha" />
+      <span class="info">Lasanha de Abobrinha</span>
+      <span class="price">$25.00</span>
+    </a>
+
+    <h2>Sobremesas</h2>
+    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Pudim%20(%2425.00)">
+      <img class="thumb" src="assets/pudim.jpg" alt="Pudim" />
+      <span class="info">Pudim</span>
+      <span class="price">$25.00</span>
+    </a>
+    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Bolo%20de%20Milho%20(%2415.00)">
+      <img class="thumb" src="assets/bolo-milho.jpg" alt="Bolo de Milho" />
+      <span class="info">Bolo de Milho</span>
+      <span class="price">$15.00</span>
+    </a>
+
+    <h2>Especial</h2>
+    <a class="item" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Gostaria%20de%20pedir%3A%20Lombo%20de%20Porco%20Assado%20ao%20Molho%20Madeira%20e%20Farofa%20(%2440.00)">
+      <img class="thumb" src="assets/lombo.jpg" alt="Lombo de Porco Assado ao Molho Madeira e Farofa" />
+      <span class="info">Lombo de Porco Assado ao Molho Madeira e Farofa</span>
+      <span class="price">$40.00</span>
+    </a>
+
+    <div class="actions">
+      <a class="btn" href="https://instagram.com/ana.cely.121" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn" href="tel:+14076924187">Ligar</a>
+      <a class="btn wa" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido.">Pedir no WhatsApp</a>
+    </div>
+
+    <footer>
+      2503 Lake Debra Dr Apt 2924 • 407 692-4187 • @ana.cely.121<br />
+      By Isaque
+    </footer>
+  </div>
+</body>
+</html>
