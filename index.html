@@ -7,24 +7,36 @@
   <style>
     :root { --vinho: #5a1216; --creme: #fbf4e6; --ouro: #d6b984; --texto: #3a1414; --wa: #1e7e46; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: var(--creme); color: var(--texto); }
+    body { margin: 0; font-family: Arial, sans-serif; background: var(--creme); color: var(--texto); padding-bottom: 112px; }
     .wrap { max-width: 480px; margin: 0 auto; padding: 16px; }
     header { text-align: center; background: var(--vinho); color: #fff; padding: 18px; border-radius: 14px; }
-    .top-bar { display: flex; justify-content: flex-end; margin-top: 10px; }
-    .print-btn { border: 1px solid var(--ouro); background: #fff; color: var(--vinho); padding: 8px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+    .clear-btn, .print-btn { border: 1px solid var(--ouro); background: #fff; color: var(--vinho); padding: 8px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px; }
     h2 { font-size: 16px; margin: 18px 0 8px; border-bottom: 1px solid var(--ouro); padding-bottom: 4px; }
-    .item { display: flex; align-items: center; gap: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; text-decoration: none; color: inherit; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+    .item { display: flex; align-items: center; gap: 10px; background: #fff; padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
     .thumb { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #f1e6d2; }
-    .info { flex: 1; }
-    .price { font-weight: bold; color: var(--vinho); white-space: nowrap; }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .info { flex: 1; min-width: 0; }
+    .name { display: block; font-size: 14px; }
+    .price { font-weight: bold; color: var(--vinho); font-size: 13px; }
+    .qty { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .qty button { width: 30px; height: 30px; border: 1px solid var(--vinho); background: #fff; color: var(--vinho); border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; }
+    .qty span { min-width: 20px; text-align: center; font-weight: bold; }
+    .cliente { margin-top: 14px; background: #fff; padding: 12px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+    .cliente label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; }
+    .cliente input { width: 100%; padding: 10px; border: 1px solid #d8c8ad; border-radius: 8px; font-size: 14px; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
     .btn { text-align: center; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; color: #fff; background: var(--vinho); }
-    .btn.wa { background: var(--wa); grid-column: 1 / -1; }
+    .cart-bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--ouro); padding: 10px 16px; box-shadow: 0 -4px 14px rgba(0,0,0,.08); }
+    .cart-inner { max-width: 480px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .cart-total strong { display: block; font-size: 15px; color: var(--vinho); }
+    .cart-total span { font-size: 12px; opacity: .8; }
+    .wa-send { border: 0; background: var(--wa); color: #fff; padding: 12px 16px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; white-space: nowrap; }
+    .wa-send:disabled { opacity: .45; cursor: not-allowed; }
     footer { text-align: center; font-size: 12px; margin-top: 18px; opacity: .85; }
     @media print {
       @page { size: 55mm 85mm; margin: 2mm; }
-      body { background: #fff; font-size: 6.5pt; }
-      .top-bar, .actions, .thumb { display: none; }
+      body { background: #fff; font-size: 6.5pt; padding-bottom: 0; }
+      .top-bar, .actions, .thumb, .qty, .cliente, .cart-bar { display: none; }
       .wrap { max-width: 100%; padding: 0; }
       header { padding: 4px; border-radius: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       h2 { font-size: 7pt; margin: 4px 0 2px; padding-bottom: 1px; }
@@ -41,15 +53,20 @@
     </header>
 
     <div class="top-bar">
+      <button class="clear-btn" type="button" onclick="limparCarrinho()">Limpar pedido</button>
       <button class="print-btn" type="button" onclick="window.print()">Imprimir (tamanho bolso)</button>
     </div>
 
     <div id="menu"></div>
 
+    <div class="cliente">
+      <label for="nomeCliente">Seu nome (opcional)</label>
+      <input id="nomeCliente" type="text" placeholder="Ex.: Maria" />
+    </div>
+
     <div class="actions">
       <a class="btn" href="https://instagram.com/ana.cely.121" target="_blank" rel="noopener">Instagram</a>
       <a class="btn" href="tel:+14076924187">Ligar</a>
-      <a class="btn wa" href="https://wa.me/14076924187?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido.">Pedir no WhatsApp</a>
     </div>
 
     <footer>
@@ -58,43 +75,54 @@
     </footer>
   </div>
 
+  <div class="cart-bar">
+    <div class="cart-inner">
+      <div class="cart-total">
+        <strong id="totalTexto">Total: $0.00</strong>
+        <span id="qtdTexto">0 itens selecionados</span>
+      </div>
+      <button id="btnEnviar" class="wa-send" type="button" disabled onclick="enviarWhatsApp()">Enviar no WhatsApp</button>
+    </div>
+  </div>
+
   <script>
     const PASTA = "Projeto Ana Cely";
     const FALLBACK = `${PASTA}/empadao.jpg`;
+    const FONE = "14076924187";
     const secoes = [
       { titulo: "Empadões", itens: [
-        ["Empadão de Frango", "$20.00", "empadao.jpg"],
-        ["Empadão de Frango com Catupiry e Palmito", "$25.00", "empadao.jpg"],
-        ["Empadão de Camarão com Catupiry", "$30.00", "empadao.jpg"]
+        ["Empadão de Frango", 20, "empadao.jpg"],
+        ["Empadão de Frango com Catupiry e Palmito", 25, "empadao.jpg"],
+        ["Empadão de Camarão com Catupiry", 30, "empadao.jpg"]
       ]},
       { titulo: "Escondidinho", itens: [
-        ["Escondidinho de Carne Seca", "$30.00", "escondidinho.jpeg"]
+        ["Escondidinho de Carne Seca", 30, "escondidinho.jpeg"]
       ]},
       { titulo: "Lasanhas", itens: [
-        ["Lasanha de Carne", "$25.00", "Lasanha.jpeg"],
-        ["Lasanha de Frango", "$25.00", "Lasanha.jpeg"],
-        ["Lasanha de Abobrinha", "$25.00", "Lasanha.jpeg"]
+        ["Lasanha de Carne", 25, "Lasanha.jpeg"],
+        ["Lasanha de Frango", 25, "Lasanha.jpeg"],
+        ["Lasanha de Abobrinha", 25, "Lasanha.jpeg"]
       ]},
       { titulo: "Sobremesas", itens: [
-        ["Pudim", "$25.00", "Pudim.jpeg"],
-        ["Bolo de Milho", "$15.00", "Bolo de milho.jpeg"]
+        ["Pudim", 25, "Pudim.jpeg"],
+        ["Bolo de Milho", 15, "Bolo de milho.jpeg"]
       ]},
       { titulo: "Especial", itens: [
-        ["Lombo de Porco Assado ao Molho Madeira e Farofa", "$40.00", "Lombo com molho madeira.jpeg"]
+        ["Lombo de Porco Assado ao Molho Madeira e Farofa", 40, "Lombo com molho madeira.jpeg"]
       ]}
     ];
 
+    const carrinho = new Map();
     const menu = document.getElementById("menu");
+
     secoes.forEach(sec => {
       const h2 = document.createElement("h2");
       h2.textContent = sec.titulo;
       menu.appendChild(h2);
 
       sec.itens.forEach(([nome, preco, arq]) => {
-        const a = document.createElement("a");
-        a.className = "item";
-        const msg = encodeURIComponent(`Olá! Gostaria de pedir: ${nome} (${preco})`);
-        a.href = `https://wa.me/14076924187?text=${msg}`;
+        const card = document.createElement("div");
+        card.className = "item";
 
         const img = document.createElement("img");
         img.className = "thumb";
@@ -102,18 +130,74 @@
         img.src = encodeURI(`${PASTA}/${arq}`);
         img.onerror = () => { img.onerror = null; img.src = encodeURI(FALLBACK); };
 
-        const info = document.createElement("span");
+        const info = document.createElement("div");
         info.className = "info";
-        info.textContent = nome;
+        info.innerHTML = `<span class="name">${nome}</span><span class="price">$${preco.toFixed(2)}</span>`;
 
-        const price = document.createElement("span");
-        price.className = "price";
-        price.textContent = preco;
+        const qty = document.createElement("div");
+        qty.className = "qty";
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.textContent = "−";
+        const count = document.createElement("span");
+        count.textContent = "0";
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.textContent = "+";
 
-        a.append(img, info, price);
-        menu.appendChild(a);
+        const atualizarItem = (delta) => {
+          const atual = (carrinho.get(nome)?.qtd || 0) + delta;
+          if (atual <= 0) {
+            carrinho.delete(nome);
+            count.textContent = "0";
+          } else {
+            carrinho.set(nome, { nome, preco, qtd: atual });
+            count.textContent = String(atual);
+          }
+          atualizarBarra();
+        };
+
+        minus.onclick = () => atualizarItem(-1);
+        plus.onclick = () => atualizarItem(1);
+        qty.append(minus, count, plus);
+
+        card.append(img, info, qty);
+        menu.appendChild(card);
       });
     });
+
+    function atualizarBarra() {
+      let total = 0;
+      let itens = 0;
+      carrinho.forEach(({ preco, qtd }) => {
+        total += preco * qtd;
+        itens += qtd;
+      });
+      document.getElementById("totalTexto").textContent = `Total: $${total.toFixed(2)}`;
+      document.getElementById("qtdTexto").textContent = `${itens} ${itens === 1 ? "item selecionado" : "itens selecionados"}`;
+      document.getElementById("btnEnviar").disabled = itens === 0;
+    }
+
+    function limparCarrinho() {
+      carrinho.clear();
+      document.querySelectorAll(".qty span").forEach(el => { el.textContent = "0"; });
+      atualizarBarra();
+    }
+
+    function enviarWhatsApp() {
+      if (carrinho.size === 0) return;
+      const nomeCliente = document.getElementById("nomeCliente").value.trim();
+      let total = 0;
+      const linhas = [];
+      carrinho.forEach(({ nome, preco, qtd }) => {
+        const sub = preco * qtd;
+        total += sub;
+        linhas.push(`• ${qtd}x ${nome} — $${sub.toFixed(2)}`);
+      });
+      const cabecalho = nomeCliente ? `Olá! Sou ${nomeCliente} e gostaria de pedir:` : "Olá! Gostaria de fazer o pedido:";
+      const texto = `${cabecalho}\n${linhas.join("\n")}\nTotal: $${total.toFixed(2)}\n(Cardápio Sabores by Ana Cely — By Isaque)`;
+      window.open(`https://wa.me/${FONE}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+    }
   </script>
 </body>
 </html>
